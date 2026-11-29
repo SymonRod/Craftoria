@@ -19495,11 +19495,11 @@ hash = "335806effaa36f4e690590db438929ed765b528147bd6e198319987027e001f6"
 
 [[files]]
 file = "kubejs/data/computercraft/lua/rom/programs/turtle/miniera.lua"
-hash = "2c09542d626564e91648bc3bd90799e14cd5518ce3f6f72aa36f7c8b969356ac"
+hash = "f0f3d837e6096ff48b09bc3802a050f330b16b66b798a67ed52af933776b2a84"
 
 [[files]]
 file = "kubejs/data/computercraft/lua/rom/programs/turtle/scava.lua"
-hash = "e5f11972e8d0c7c1547b31d8a8a14f0e2c4a61220432429d1dc40f4c417972a7"
+hash = "420ca50613632e45cd968daaa051e7c69ea9b07ae061e2dceef45d58818d36d0"
 
 [[files]]
 file = "kubejs/data/dungeons_arise/loot_table/chests/abandoned_temple/abandoned_temple_entrance.json"

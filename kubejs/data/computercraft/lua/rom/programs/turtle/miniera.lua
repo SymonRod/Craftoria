@@ -31,6 +31,8 @@
 -- Riavvii: posizione e avanzamento stanno nel file `.miniera`, riscritto prima
 -- di ogni mossa. Alla riaccensione (riavvio del server, chunk ricaricato) il
 -- file `startup.lua` creato dal programma lo rilancia e il lavoro riprende.
+-- Se si è spenta mentre girava controlla da che parte guarda (vedi bussola);
+-- se non riesce a capirlo, o se il carburante non torna, si ferma e lo chiede.
 --
 -- Nota: i testi a schermo sono senza accenti perché il terminale non li mostra.
 
@@ -78,6 +80,11 @@ end
 --   ramo = ramo corrente (da 0), fase: 0 corridoio, 1 ramo destro, 2 sinistro
 --   avanz = blocchi già scavati del tratto corrente
 --   pila = mosse fatte dentro una vena a partire dal tunnel (0-3, 4 su, 5 giù)
+--   mossa, fuel = mossa in sospeso ("avanti", "su", "giu", "carburante") e
+--     carburante al momento del salvataggio
+--   giro = rotazione in sospeso (1 destra, -1 sinistra), verifica = spenta
+--     mentre controllava la direzione, prima = blocco {x, y, z} lasciato con
+--     l'ultimo passo in orizzontale (vedi bussola)
 local st
 
 local function salva(mossa)
@@ -412,11 +419,17 @@ local ripresa = #args == 0 and carica()
 if ripresa then
   st = ripresa
   -- Lo stato viene scritto prima di ogni mossa: se da allora il carburante è
-  -- sceso di uno, la mossa in sospeso era stata fatta.
-  if st.mossa then
-    local ora = turtle.getFuelLevel()
-    if ora ~= "unlimited" and ora == st.fuel - 1 then
+  -- sceso di uno, la mossa in sospeso era stata fatta. Il carburante cambia
+  -- solo muovendosi o bruciando (mossa "carburante", e allora può solo
+  -- salire): ogni altra differenza vuol dire che stato e mondo non coincidono
+  -- più (server chiuso male e mondo tornato all'ultimo salvataggio, o
+  -- carburante dato a mano) e la posizione non è affidabile.
+  local ora = turtle.getFuelLevel()
+  if ora ~= "unlimited" and type(st.fuel) == "number" and ora ~= st.fuel then
+    local mossa = st.mossa == "avanti" or st.mossa == "su" or st.mossa == "giu"
+    if mossa and ora == st.fuel - 1 then
       if st.mossa == "avanti" then
+        st.prima = { st.x, st.y, st.z }
         st.x = st.x + ({ [0] = 0, 1, 0, -1 })[st.dir]
         st.z = st.z + ({ [0] = 1, 0, -1, 0 })[st.dir]
       elseif st.mossa == "su" then
@@ -427,14 +440,28 @@ if ripresa then
       -- La mossa era dentro una vena: aggiorna anche la strada del ritorno.
       if st.spinta then
         st.pila[#st.pila + 1] = st.spinta
+        st.spinta = nil
       elseif st.ritiro then
         st.pila[#st.pila] = nil
       end
-    elseif ora ~= st.fuel then
-      print("Attenzione: carburante diverso dal previsto, la posizione potrebbe essere sbagliata di un blocco.")
+    elseif not (st.mossa == "carburante" and ora > st.fuel) then
+      domanda("posizione incerta", {
+        "Il carburante non torna: ho " .. ora .. ",",
+        "mi aspettavo " .. st.fuel .. ".",
+        "Forse il server si e' chiuso male e il",
+        "mondo e' tornato indietro, oppure mi",
+        "hanno dato carburante a mano: la mia",
+        "posizione potrebbe essere sbagliata.",
+        "",
+        "Invio = continuo lo stesso",
+        "Ctrl+T = mi fermo",
+      }, function() return true end)
     end
   end
-  st.spinta, st.ritiro = nil, nil
+  -- Una spinta in una vena non fatta resta in st.spinta e vena la ripete: il
+  -- blocco di minerale può essere già stato scavato, e allora guardandosi
+  -- intorno non si vedrebbe più la vena che prosegue oltre.
+  st.ritiro = nil
   print("Riprendo il lavoro interrotto.")
 else
   local guidato = #args == 0
@@ -532,21 +559,117 @@ local DX = { [0] = 0, 1, 0, -1 }
 local DZ = { [0] = 1, 0, -1, 0 }
 local OPPOSTA = { [0] = 2, 3, 0, 1, 5, 4 }
 
-local function gira(d)
-  local diff = (d - st.dir) % 4
-  if diff == 0 then return end
-  if diff == 1 then
-    turtle.turnRight()
-  elseif diff == 2 then
-    turtle.turnRight()
-    st.dir = (st.dir + 1) % 4
-    salva()
-    turtle.turnRight()
-  else
-    turtle.turnLeft()
-  end
-  st.dir = d
+-- Un quarto di giro a destra (s = 1) o a sinistra (s = -1). Prima di girare
+-- salva l'intenzione in st.giro: le rotazioni non consumano carburante, quindi
+-- se la turtle si spegne qui in mezzo alla ripresa non si sa se ha girato, e
+-- ci pensa bussola.
+local function quarto(s)
+  st.giro = s
   salva()
+  if not (s == 1 and turtle.turnRight or turtle.turnLeft)() then
+    error("Non riesco a girare.", 0)
+  end
+  st.dir, st.giro = (st.dir + s) % 4, nil
+  salva()
+end
+
+local function gira(d)
+  while st.dir ~= d do quarto((d - st.dir) % 4 == 3 and -1 or 1) end
+end
+
+-- Bussola: dopo uno spegnimento a metà di una rotazione (st.giro) le
+-- direzioni possibili sono st.dir (non ha girato) e st.dir + st.giro (ha
+-- girato); tutte e quattro se si era spenta anche durante una verifica
+-- precedente. Si scartano quelle smentite da ciò che la turtle vede:
+--   - alla partenza la cassa sta dietro;
+--   - il blocco lasciato con l'ultimo passo in orizzontale (st.prima) è
+--     libero: se, guardando dove starebbe secondo un'ipotesi, c'è un blocco
+--     pieno che non può esserci caduto o colato, l'ipotesi è sbagliata. Nei
+--     tunnel larghi un blocco questo basta quasi sempre.
+-- Se resta più di una direzione non tira a indovinare: si ferma e lo chiede.
+local LATI = { [0] = "front", "right", "back", "left" }
+-- Blocchi che possono riempire da soli un posto libero (cadono, o nascono da
+-- lava e acqua): vederli non smentisce niente.
+local MOBILI = { "sand", "gravel", "powder", "anvil", "dripstone", "cobblestone", "obsidian" }
+local NOMI = { [0] = "nord", "est", "sud", "ovest" }
+
+local function pienoDavanti()
+  if not turtle.detect() then return false end -- aria o liquido
+  local ok, blocco = turtle.inspect()
+  if not ok then return false end
+  for _, nome in ipairs(MOBILI) do
+    if blocco.name:find(nome, 1, true) then return false end
+  end
+  return true
+end
+
+local function chiediDirezione(cand, giri)
+  local righe = {
+    "Mi sono spenta mentre giravo e non",
+    "riesco a capire da che parte guardo.",
+    "Mettiti dietro di me (il davanti e'",
+    "il lato con la faccia) e guarda nella",
+    "mia direzione: in F3 leggi \"Facing\".",
+    " n = nord    e = est",
+    " s = sud     o = ovest",
+  }
+  if #cand > 0 then
+    local nomi = {}
+    for i, c in ipairs(cand) do nomi[i] = NOMI[(c + giri + st.verso) % 4] end
+    righe[#righe + 1] = "Forse: " .. table.concat(nomi, " o ")
+  end
+  local v = domanda("direzione", righe, function(r)
+    local v = PUNTI[r:lower():sub(1, 1)]
+    if v then return v end
+    return nil, "Scrivi una lettera: n, e, s oppure o"
+  end)
+  term.clear()
+  term.setCursorPos(1, 1)
+  return (v - st.verso) % 4
+end
+
+local function bussola()
+  if not st.giro then return end
+  print("Mi sono spenta mentre giravo: controllo da che parte guardo.")
+  local cand = st.verifica and { 0, 1, 2, 3 } or { st.dir, (st.dir + st.giro) % 4 }
+  -- Alla partenza: la cassa deve stare dietro. Si guarda senza girare.
+  if st.x == 0 and st.y == 0 and st.z == 0 and peripheral.hasType then
+    local resto = {}
+    for _, c in ipairs(cand) do
+      if peripheral.hasType(LATI[(2 - c) % 4], "inventory") then resto[#resto + 1] = c end
+    end
+    if #resto > 0 then cand = resto end
+  end
+  -- Il blocco da cui è arrivata: si gira a guardarlo secondo ogni ipotesi.
+  -- `giri` = quarti di giro a destra fatti qui; se si spegne durante la
+  -- verifica, alla ripresa st.verifica fa ripartire da tutte e quattro.
+  local giri, p = 0, st.prima
+  if #cand > 1 and p and p[2] == st.y and math.abs(p[1] - st.x) + math.abs(p[3] - st.z) == 1 then
+    local w = 0
+    while DX[w] ~= p[1] - st.x or DZ[w] ~= p[3] - st.z do w = w + 1 end
+    st.verifica = true
+    salva()
+    local resto = {}
+    for _, c in ipairs(cand) do
+      local r = (w - c) % 4 -- dove sta il blocco libero se ora guardo verso c
+      if (r - giri) % 4 == 3 then
+        turtle.turnLeft()
+      else
+        for _ = 1, (r - giri) % 4 do turtle.turnRight() end
+      end
+      giri = r
+      if not pienoDavanti() then resto[#resto + 1] = c end
+    end
+    cand = resto
+  end
+  if #cand == 1 then
+    st.dir = (cand[1] + giri) % 4
+  else
+    st.dir = chiediDirezione(cand, giri)
+  end
+  st.giro, st.verifica = nil, nil
+  salva()
+  print("Ora so da che parte guardo, riprendo.")
 end
 
 -- Si muove di un blocco scavando ciò che trova. Riprova per ghiaia che cade e
@@ -568,6 +691,7 @@ end
 
 local function avanti()
   if not spingi("avanti", turtle.forward, turtle.dig, turtle.detect, turtle.attack) then return false end
+  st.prima = { st.x, st.y, st.z }
   st.x, st.z = st.x + DX[st.dir], st.z + DZ[st.dir]
   return true
 end
@@ -638,12 +762,14 @@ local function carburante(obiettivo)
   if turtle.getFuelLevel() == "unlimited" then return true end
   obiettivo = math.min(obiettivo, turtle.getFuelLimit())
   if turtle.getFuelLevel() >= obiettivo then return true end
-  salva() -- chiude la mossa in sospeso prima che il carburante cambi
+  -- Chiude la mossa in sospeso prima che il carburante cambi e segna che
+  -- da qui può solo salire.
+  salva("carburante")
   for s = 1, 16 do
     if turtle.getFuelLevel() >= obiettivo then break end
     if turtle.getItemCount(s) > 0 then
       turtle.select(s)
-      while turtle.getFuelLevel() < obiettivo and turtle.refuel(1) do salva() end
+      while turtle.getFuelLevel() < obiettivo and turtle.refuel(1) do salva("carburante") end
     end
   end
   turtle.select(1)
@@ -779,7 +905,8 @@ end
 local function vena()
   local scavati, basta = 0, false
   while true do
-    local d = not basta and scavati < MAX_VENA and puoProseguire() and cerca()
+    local d = not basta and scavati < MAX_VENA and puoProseguire() and (st.spinta or cerca())
+    st.spinta = nil
     if d then
       st.spinta = d
       if muovi(d) then
@@ -887,6 +1014,7 @@ local function lavora()
   return "Miniera completata."
 end
 
+bussola()
 if not st.fine then
   print(lavora())
   st.fine = true
