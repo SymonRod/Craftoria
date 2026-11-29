@@ -29,7 +29,8 @@ function tpMappaEsegui(ctx, conDimensione) {
     }
   }
 
-  player.teleportTo(level, pos.x(), pos.y(), pos.z(), player.getYRot(), player.getXRot());
+  // KubeJS rinomina getYRot/getXRot in yaw/pitch: con i nomi originali il comando falliva.
+  player.teleportToLevel(level, pos.x(), pos.y(), pos.z(), player.yaw, player.pitch);
   player.persistentData.putLong(TP_MAPPA_ULTIMO, Date.now());
   return 1;
 }
