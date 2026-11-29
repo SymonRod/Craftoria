@@ -4650,7 +4650,7 @@ hash = "7bc481e810c7a677244a46a03ef7a2fd3ea98658ed3f494dc93e7b8cd479d980"
 
 [[files]]
 file = "config/ftbchunks-world.snbt"
-hash = "73345c2e0fcad604296129df0e3e764643968e96d177f949eefd2e8e0b4bc780"
+hash = "720e74ba8431182e80c355da9e7e512262aa69680778bc9aadb58889c2557b79"
 
 [[files]]
 file = "config/ftbessentials.snbt"
@@ -20630,6 +20630,10 @@ file = "kubejs/server_scripts/Mods/XyCraft/Recipes.js"
 hash = "7b8881ca8bbb426755fd8d5907052713377c87b91b51b3376ba159d9a2570251"
 
 [[files]]
+file = "kubejs/server_scripts/amici_forceload_a_server_vuoto.js"
+hash = "df2ea35256682c714012094f4f4b178ea36931fafc6e22e26d44b36a986f44f1"
+
+[[files]]
 file = "kubejs/server_scripts/amici_kit_iniziale.js"
 hash = "dd94b0a6a965669d022b9ffd3e60abdf0097de7f346a6842212891841a5f36a3"
 
@@ -20643,7 +20647,7 @@ hash = "25f8a763972902a0b177dc03744acaa8630af99bbf209525a4275c17b79df74d"
 
 [[files]]
 file = "kubejs/server_scripts/amici_tp_mappa.js"
-hash = "d6ddb2e8c1f93ef3a00f4c9a3edd6d7ab91ab5451f059db7cebcd691edc2a8cf"
+hash = "dbb2036bcb8d1967fa7f0f9a68de391edaf0b83d6d76014897ccb87fd47f3eb3"
 
 [[files]]
 file = "kubejs/server_scripts/first_join.js"
@@ -23021,11 +23025,6 @@ metafile = true
 [[files]]
 file = "mods/simple-snowy-fix-forge-fabric.pw.toml"
 hash = "a77a5c811e89f70077c8a2fb72f6c77bebe018a3713d90266a4454fac4d1a8c4"
-metafile = true
-
-[[files]]
-file = "mods/simple-voice-chat.pw.toml"
-hash = "03ad55d6aa8f143fced561ef90d2cf075e08db92046f75f4281accd6c7cfb201"
 metafile = true
 
 [[files]]
