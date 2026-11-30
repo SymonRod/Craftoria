@@ -4854,7 +4854,7 @@ hash = "d9e545b6f01e43b7a02b9992e19129981ec96a8b4b9f2593709b747a95348620"
 
 [[files]]
 file = "config/ftbquests/quests/lang/en_us/chapters/amici_agricoltura_mistica.snbt"
-hash = "6dc7bdad840b9ca6a560c38c8393730ee80b327aa2850c38bbffa65aac1867d4"
+hash = "7f7839f2dc60833b65ede27d2d232c44f3a1ab9578389cc4bd2ec8f078a531d8"
 
 [[files]]
 file = "config/ftbquests/quests/lang/en_us/chapters/amici_mecha.snbt"
@@ -5094,7 +5094,7 @@ hash = "f69c9af91af703790ad96968da0a17dcd636c04e0d81a9473a3455e69b4c24ae"
 
 [[files]]
 file = "config/ftbquests/quests/lang/it_it/chapters/amici_agricoltura_mistica.snbt"
-hash = "2b98a8c1d895a067e4054ad3767749c66c44d0b4b277bddf489ddafbea4b79da"
+hash = "a1a7938be1305e1e1dd8c7e367b52ef99b48c254e5c6a7c0ca2e594a366b32af"
 
 [[files]]
 file = "config/ftbquests/quests/lang/it_it/chapters/amici_mecha.snbt"
@@ -6111,6 +6111,10 @@ hash = "71db47da0d6913b135001dd310c246a4aa6e02068eae1767f709b4f9270ad071"
 [[files]]
 file = "config/myotus-client.toml"
 hash = "87250aabe130c37f43174b05562dc81db1954977255dc56502dd875054a9cc5d"
+
+[[files]]
+file = "config/mysticalagriculture-common.toml"
+hash = "442acd39a64571ac698bd3e809fa355ddc47858fda142528e8c6162e4ad399a4"
 
 [[files]]
 file = "config/nanny-server.toml"
@@ -20639,11 +20643,11 @@ hash = "dd94b0a6a965669d022b9ffd3e60abdf0097de7f346a6842212891841a5f36a3"
 
 [[files]]
 file = "kubejs/server_scripts/amici_mystical_bilanciamento.js"
-hash = "4f654825871029ae36985e5eaba60cafe8a0eeaab783afe3d57ac51ef5576b24"
+hash = "c69be1bcc12ab7cfb3ebdabdfd1f6d36856d3c19afa22eb2a9da551cfcebd6bd"
 
 [[files]]
 file = "kubejs/server_scripts/amici_mystical_raffinazione.js"
-hash = "25f8a763972902a0b177dc03744acaa8630af99bbf209525a4275c17b79df74d"
+hash = "18afd27d3afb904d8045b8f4a49de8e548d401d487dc24718369b480024694ab"
 
 [[files]]
 file = "kubejs/server_scripts/amici_tp_mappa.js"
@@ -20791,7 +20795,7 @@ hash = "140fdb26a63fbd5300962dde5283283ed0d1d3563ff52bf7b11258d0f5ca9c68"
 
 [[files]]
 file = "kubejs/startup_scripts/amici_mystical_tier.js"
-hash = "c30323b89ca1561b2df9cab9a7ae98e4301194d49f7cd256c8274a49626bb354"
+hash = "4782f229e5dd484c3fb9f1ff383203f1a91c78a002e1ed32aec8d4e1e82ebef1"
 
 [[files]]
 file = "kubejs/startup_scripts/blocks.js"

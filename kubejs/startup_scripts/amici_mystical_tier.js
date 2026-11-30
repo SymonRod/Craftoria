@@ -4,17 +4,27 @@
 // a quel punto i loro semi non servono più. Scendono al tier 4 (Imperium), come l'oro.
 // Le ricette dei semi seguono da sole: usano l'essenza del tier della coltura.
 //
-// È uno startup script perché il tier deve essere uguale su client e server.
+// Secondo seme: da Imperium (tier 4) in su il raccolto non dà più un seme in più, quindi ogni
+// pianta di oro, diamante, netherite ecc. va pagata con la sua infusione. È il freno che usano
+// i pack All The Mods (ATM10 lo spegne dal tier 5). Fino al Tertium resta com'è.
+//
+// È uno startup script perché tier e semi devono essere uguali su client e server.
 
 const AMICI_MYST_TIER_COLTURE = {
   diamond: 'FOUR',
   emerald: 'FOUR',
 };
 
+// Tier senza secondo seme (nomi dei campi di CropTier).
+const AMICI_MYST_TIER_SENZA_SECONDO_SEME = ['FOUR', 'FIVE'];
+
 StartupEvents.postInit(() => {
   if (!Platform.isLoaded('mysticalagriculture')) return;
 
   const $CropTier = Java.loadClass('com.blakebr0.mysticalagriculture.api.crop.CropTier');
+  AMICI_MYST_TIER_SENZA_SECONDO_SEME.forEach(nome => {
+    $CropTier[nome].setSecondarySeedDrop(false);
+  });
   const $API = Java.loadClass('com.blakebr0.mysticalagriculture.api.MysticalAgricultureAPI');
   const registro = $API.getCropRegistry();
 

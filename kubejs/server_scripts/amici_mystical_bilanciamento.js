@@ -2,14 +2,17 @@
 //
 // 1) TIER LEGATI ALLE ERE DEL PACK
 //    La ricetta al banco "4 essenze + cristallo d'infusione = 1 essenza del tier successivo" resta,
-//    ma da Tertium in su serve anche un CATALIZZATORE: un componente dell'era tecnologica giusta.
+//    ma per il Supremium serve anche un CATALIZZATORE: un componente dell'era tecnologica giusta.
 //    Il catalizzatore NON si consuma (resta nella griglia come il cristallo): è un cancello di
 //    progressione, non un costo per ogni essenza. Per farlo consumare a ogni craft mettere
 //    AMICI_MYST_CATALIZZATORE_CONSUMATO = true.
 //
-//      Tertium    Create                      create:precision_mechanism
-//      Imperium   MI Electric Age / Mekanism  analog_circuit oppure advanced_control_circuit
 //      Supremium  MI Quantum Age              modern_industrialization:quantum_circuit
+//
+//    Tertium e Imperium hanno di nuovo la ricetta originale di MA, senza catalizzatore: fino al
+//    30/11/2026 chiedevano create:precision_mechanism e un circuito MI/Mekanism (analog_circuit
+//    oppure advanced_control_circuit), tolti perché troppo pesanti. Per rimetterli basta
+//    riaggiungere le due voci in AMICI_MYST_TIER.
 //
 //    I semi seguono da soli: ogni seme chiede 4 essenze del proprio tier.
 //
@@ -26,16 +29,6 @@ const AMICI_MYST_CATALIZZATORE_CONSUMATO = false;
 
 // essenza: tier prodotto; base: essenza del tier precedente; catalizzatore: uno o più item alternativi.
 const AMICI_MYST_TIER = [
-  {
-    essenza: 'tertium',
-    base: 'prudentium',
-    catalizzatore: ['create:precision_mechanism'],
-  },
-  {
-    essenza: 'imperium',
-    base: 'tertium',
-    catalizzatore: ['modern_industrialization:analog_circuit', 'mekanism:advanced_control_circuit'],
-  },
   {
     essenza: 'supremium',
     base: 'imperium',

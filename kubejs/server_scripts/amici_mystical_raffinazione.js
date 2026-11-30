@@ -1,20 +1,25 @@
 // Craftoria Amici: bilanciamento di Mystical Agriculture.
 //
-// Le essenze di METALLI e GEMME non si trasformano più in lingotti/gemme al banco da lavoro:
-// vanno raffinate nelle macchine del pack, con resa che cresce col livello tecnologico.
+// Le essenze di METALLI e GEMME si trasformano ancora in lingotti/gemme al banco da lavoro
+// (ricetta originale di MA, resa x1.00). In più si possono raffinare nelle macchine del pack,
+// con resa che cresce col livello tecnologico: le macchine sono un bonus, non un obbligo.
+// Fino al 30/11/2026 la ricetta al banco era rimossa e Create/MI rendevano x0.50 e x0.75:
+// troppo pesante. Il freno a MA ora è sui semi (niente secondo seme da Imperium in su, vedi
+// startup_scripts/amici_mystical_tier.js). Per tornare al comportamento vecchio mettere
+// AMICI_MYST_BANCO = false e riportare le due rese ai valori vecchi.
 // Le altre essenze (legno, terra, mob, colture, redstone, glowstone, ecc.) restano invariate.
 //
 // Livelli (resa = moltiplicatore della ricetta originale essenza -> lingotto/gemma di MA):
-//   Create Crushing Wheels           x0.50  metalli: essenza -> crushed raw ore (poi washing/fornace)
+//   Create Crushing Wheels           x1.00  metalli: essenza -> crushed raw ore (poi washing/fornace)
 //                                           se non esiste il crushed ore: pepite; gemme: gemma diretta
-//   MI Macerator (steam age)         x0.75  metalli: essenza -> polvere (poi fornace); gemme: gemma diretta
+//   MI Macerator (steam age)         x1.15  metalli: essenza -> polvere (poi fornace); gemme: gemma diretta
 //   Mekanism Purification (+ossigeno) x1.25 metalli con filiera: essenza -> clump; altri: polvere/gemma
 //   Mekanism Chemical Injection (+HCl) x1.50 metalli con filiera: essenza -> shard; altri: polvere/gemma
 //   Mekanism Dissolution (+acido solf.) x2.00 solo metalli con filiera: essenza -> slurry sporca
 //                                           (poi Chemical Washer + Crystallizer -> crystal)
 //
 // Esempio ferro (originale: 8 essenze -> 6 lingotti):
-//   Create 3 lingotti ogni 8 essenze (37,5% di crushed per essenza), MI 4,5 polveri,
+//   Create 6 lingotti ogni 8 essenze (75% di crushed per essenza), MI 6,9 polveri,
 //   Purification 8 clump, Injection 9 shard, Dissolution 2400 mB = 12 crystal.
 //
 // Lotti: Create lavora un'essenza alla volta (uscite a probabilità); MI e Mekanism lavorano a lotti
@@ -22,7 +27,8 @@
 // almeno AMICI_MYST_LOTTO_MIN (es. diamante: 9 essenze -> 1 diamante, quindi lotto da 36 essenze).
 // Ogni livello Mekanism dà almeno 1 oggetto in più del precedente (e della ricetta originale).
 //
-// La ricetta originale viene rimossa solo se è stata registrata almeno una ricetta alternativa.
+// Con AMICI_MYST_BANCO = false la ricetta originale viene rimossa, ma solo se è stata registrata
+// almeno una ricetta alternativa.
 // ID verificati sul jar MysticalAgriculture-1.21.1-8.0.29 (data/mysticalagriculture/recipe/essence),
 // Mekanism 10.7.19.85, MoreMekanismProcessing 6.8 e Create 6.0.10.
 //
@@ -34,8 +40,9 @@
 //   e loggano un avviso: è normale se il loro materiale non esiste nel pack.
 
 // Moltiplicatori di resa rispetto alla ricetta originale: ritoccare qui.
-const AMICI_MYST_RESA_CREATE = 0.5;
-const AMICI_MYST_RESA_MACERATORE = 0.75;
+const AMICI_MYST_BANCO = true; // true = resta anche la ricetta originale al banco
+const AMICI_MYST_RESA_CREATE = 1.0;
+const AMICI_MYST_RESA_MACERATORE = 1.15;
 const AMICI_MYST_RESA_PURIFICAZIONE = 1.25;
 const AMICI_MYST_RESA_INIEZIONE = 1.5;
 const AMICI_MYST_RESA_DISSOLUZIONE = 2.0;
@@ -220,6 +227,7 @@ ServerEvents.recipes(event => {
       registrate++;
     }
 
+    if (AMICI_MYST_BANCO) return;
     if (registrate > 0) event.remove({ id: `mysticalagriculture:essence/${voce.ricetta}` });
     else logWarn(`[amici] Mystical: nessuna raffinazione per ${materiale}, ricetta originale lasciata`);
   };
