@@ -1,13 +1,8 @@
 name = "Sable"
-filename = "sable-neoforge-1.21.1-2.0.6.jar"
+filename = "sable-neoforge-1.21.1-2.0.6-deadlockfix.jar"
 side = "both"
 
 [download]
-hash-format = "sha1"
-hash = "cf46f7e8c1511f170abcdbee739944f0540549bf"
-mode = "metadata:curseforge"
-
-[update]
-[update.curseforge]
-file-id = 9043865
-project-id = 1312371
+url = "https://github.com/SymonRod/sable/releases/download/mc1.21.1-2.0.6-neoforge-deadlockfix/sable-neoforge-1.21.1-2.0.6-deadlockfix.jar"
+hash-format = "sha512"
+hash = "5aeb93ea7fd6323158730705ae1dfe0e38b1df4217470f15e1626a3a113ce53d188170792b42812cd5b6fc0292a3367a8aee30ba8caf64b051b4c3fb5c4660b8"
