@@ -29,13 +29,13 @@ ServerEvents.recipes((event) => {
   const riso = AMICI_DOGGY_RISO_COTTO;
   const formate = {
     gyudon: {
-      pattern: ['BOB', 'R'],
+      pattern: ['BOB', ' R '],
       key: { B: { item: 'minecraft:cooked_beef' }, O: { item: 'doggytalents:onsen_tamago' }, R: riso },
     },
     natto_rice: { pattern: ['N', 'B'], key: { B: riso, N: { item: 'doggytalents:natto' } } },
     onigiri: { pattern: ['R', 'K'], key: { K: { item: 'minecraft:dried_kelp' }, R: riso } },
     oyakodon: {
-      pattern: ['COC', 'R'],
+      pattern: ['COC', ' R '],
       key: { C: { item: 'minecraft:egg' }, O: { item: 'minecraft:cooked_chicken' }, R: riso },
     },
     salmon_sushi: { pattern: ['S', 'R'], key: { R: riso, S: { item: 'minecraft:salmon' } } },
