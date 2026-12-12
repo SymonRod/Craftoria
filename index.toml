@@ -19506,6 +19506,10 @@ file = "kubejs/data/computercraft/lua/rom/programs/turtle/scava.lua"
 hash = "420ca50613632e45cd968daaa051e7c69ea9b07ae061e2dceef45d58818d36d0"
 
 [[files]]
+file = "kubejs/data/doggytalents/loot_table/blocks/rice_crop.json"
+hash = "274de7016ff0e3824dbf4419bc529436f3ed63f23658dfdc41943a1a53b09543"
+
+[[files]]
 file = "kubejs/data/dungeons_arise/loot_table/chests/abandoned_temple/abandoned_temple_entrance.json"
 hash = "b68a04e547c8be7e2572dcb7e56a1c9f6e4ffdbe222df4af0dcac7d56cae2154"
 
