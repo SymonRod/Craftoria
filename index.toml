@@ -21397,6 +21397,11 @@ hash = "3b1b6163af92aa709dbc1800f76654db759a6ae590a6dd1858509138e1a70d6c"
 metafile = true
 
 [[files]]
+file = "mods/create-copycats-roller.pw.toml"
+hash = "5ee229429c21d5a10a74a25e294b3143a247cf2dc3719008841dd607bc7d082c"
+metafile = true
+
+[[files]]
 file = "mods/create-deco.pw.toml"
 hash = "900880f684238d2489dc6859c354abc7b145c617dbdac42e1873604632b9c831"
 metafile = true
@@ -21559,6 +21564,11 @@ metafile = true
 [[files]]
 file = "mods/do-api.pw.toml"
 hash = "488c916a519935ea70a04ae507400bfcaf794cbbf108acb1a3e213db2a15058b"
+metafile = true
+
+[[files]]
+file = "mods/doggy-talents-next.pw.toml"
+hash = "e5f96210aaf5375b9d780cd1842cc5a7cf00ef331baa8d233bf65d33ce462a7d"
 metafile = true
 
 [[files]]

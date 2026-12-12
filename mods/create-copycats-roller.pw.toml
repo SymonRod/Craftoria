@@ -1,0 +1,13 @@
+name = "Create Copycats Roller"
+filename = "copycat_roller-2.0.jar"
+side = "both"
+
+[download]
+url = "https://cdn.modrinth.com/data/kYMo8tnL/versions/dHnKpQUv/copycat_roller-2.0.jar"
+hash-format = "sha512"
+hash = "6dd2733ef34bd3aa53cbbcd3da6623b67ac203d3d3cad6018713ee79433822cbef0f7d2f3eed7d9e0f53f140018cf15becb7d520802a48d50010b823e6900b57"
+
+[update]
+[update.modrinth]
+mod-id = "kYMo8tnL"
+version = "dHnKpQUv"

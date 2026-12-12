@@ -1,0 +1,13 @@
+name = "Doggy Talents Next"
+filename = "DoggyTalentsNext-1.21.1-1.19.3.jar"
+side = "both"
+
+[download]
+url = "https://cdn.modrinth.com/data/oXgmplvv/versions/q5rkuGXe/DoggyTalentsNext-1.21.1-1.19.3.jar"
+hash-format = "sha512"
+hash = "f0a8b5bdf59fc03af7341d77af39987a024c45df1ed40692c051fdc571b26ec2093d5ecea34089670bb62fd4af84b6edd4592d76e85cc38e709ba4c699e60256"
+
+[update]
+[update.modrinth]
+mod-id = "oXgmplvv"
+version = "q5rkuGXe"
