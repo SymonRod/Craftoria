@@ -20634,6 +20634,10 @@ file = "kubejs/server_scripts/Mods/XyCraft/Recipes.js"
 hash = "7b8881ca8bbb426755fd8d5907052713377c87b91b51b3376ba159d9a2570251"
 
 [[files]]
+file = "kubejs/server_scripts/amici_doggy_riso.js"
+hash = "732ba7825df703b09f59e539ff8582470b99b0bc1d1584cd65fa26e49a0ae255"
+
+[[files]]
 file = "kubejs/server_scripts/amici_forceload_a_server_vuoto.js"
 hash = "df2ea35256682c714012094f4f4b178ea36931fafc6e22e26d44b36a986f44f1"
 
