@@ -20643,7 +20643,7 @@ hash = "0c6c54928fbf0848a9c85bbc2fda4576fda18a6aea0686b11e65aad3ad243df2"
 
 [[files]]
 file = "kubejs/server_scripts/amici_doggy_riso.js"
-hash = "732ba7825df703b09f59e539ff8582470b99b0bc1d1584cd65fa26e49a0ae255"
+hash = "9575a4ed6e7d80fa2df186b3567d03db1016225161a0e8a418b3e6be22dc73b5"
 
 [[files]]
 file = "kubejs/server_scripts/amici_forceload_a_server_vuoto.js"
