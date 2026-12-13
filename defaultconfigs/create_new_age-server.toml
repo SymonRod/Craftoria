@@ -1,0 +1,3 @@
+#Responsible for how much energy is generated per 1 stress unit in a tick
+#Default 0.029296875; alzato a 0.15 (circa 6,7 SU per FE) il 13/12/2026
+suToEnergy = 0.15
