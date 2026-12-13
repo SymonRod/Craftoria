@@ -20904,6 +20904,11 @@ hash = "d5282b7a148f4fda7d1399815ee270f89a03ce8dcac67c848c64d0d0a1691671"
 metafile = true
 
 [[files]]
+file = "mods/amici-walker-limit.pw.toml"
+hash = "0ce104f7b5c2a696c3f1e2b86b70b59be4ace89f3270e96c02f9923ab4ecd25d"
+metafile = true
+
+[[files]]
 file = "mods/animal-feeding-trough.pw.toml"
 hash = "0fb40dd1f87cbafd29e4554bbe4e6fa5c22786a725ae93d8e146816de1a1bbfc"
 metafile = true

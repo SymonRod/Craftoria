@@ -1,0 +1,8 @@
+name = "Amici: limite dei walker"
+filename = "amici_walker_limit-1.0.0.jar"
+side = "server"
+
+[download]
+url = "https://raw.githubusercontent.com/SymonRod/Craftoria/amici/server_files/amici/amici_walker_limit-1.0.0.jar"
+hash-format = "sha256"
+hash = "60b13bc349c1efeec7d62d17ae06d2fbd8e46b35557bd56dd28021b2394aad13"
