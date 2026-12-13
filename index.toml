@@ -7722,10 +7722,6 @@ file = "defaultconfigs/biolith/general.json"
 hash = "7f1e58be2cf7db18181869804bb09823ee93a4ea863d560036e8a05954bcf806"
 
 [[files]]
-file = "defaultconfigs/create_new_age-server.toml"
-hash = "09dbb64c4ed7feadea2f9c27f37226ad2d0c7ad716bbbd7138183c519f343e09"
-
-[[files]]
 file = "defaultconfigs/excavein-client.toml"
 hash = "35f82b33be5e7c92a4b7b618f5a27e8dfaabb538889c573851326d5b2ba3bf6d"
 
@@ -21449,11 +21445,6 @@ metafile = true
 [[files]]
 file = "mods/create-filters-anywhere.pw.toml"
 hash = "ec370030aca53f480b99b9cf2c397482a18f65cb9a2fd418bfc89ce60a637070"
-metafile = true
-
-[[files]]
-file = "mods/create-new-age.pw.toml"
-hash = "39499039e11a6e0f50542d80af94c172342fdb686f3a59d5ee4457d978a54e75"
 metafile = true
 
 [[files]]
