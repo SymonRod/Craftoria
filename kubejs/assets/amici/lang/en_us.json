@@ -1,5 +1,7 @@
 {
   "amici.kit_iniziale.ricevuto": "You received a small survival kit. Good luck!",
   "amici.kit_iniziale.attesa": "You can claim the kit again in %s h %s min.",
-  "amici.tp_mappa.attesa": "You can teleport from the map again in %s min %s s."
+  "amici.tp_mappa.attesa": "You can teleport from the map again in %s min %s s.",
+  "amici.pulizia_oggetti.avviso": "Too many items on the ground: in %s seconds those left there for more than 2 minutes will be removed.",
+  "amici.pulizia_oggetti.fatta": "Removed %s items from the ground."
 }

@@ -1,5 +1,7 @@
 {
   "amici.kit_iniziale.ricevuto": "Hai ricevuto un mini kit di sopravvivenza. Buona fortuna!",
   "amici.kit_iniziale.attesa": "Puoi riprendere il kit tra %s h e %s min.",
-  "amici.tp_mappa.attesa": "Puoi usare di nuovo il teletrasporto dalla mappa tra %s min e %s s."
+  "amici.tp_mappa.attesa": "Puoi usare di nuovo il teletrasporto dalla mappa tra %s min e %s s.",
+  "amici.pulizia_oggetti.avviso": "Troppi oggetti a terra: tra %s secondi quelli lasciati lì da più di 2 minuti vengono rimossi.",
+  "amici.pulizia_oggetti.fatta": "Rimossi %s oggetti a terra."
 }
