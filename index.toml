@@ -20670,6 +20670,10 @@ file = "kubejs/server_scripts/amici_pulizia_oggetti.js"
 hash = "0557d3dcb13a5f75755e79f5d4e5c78c73d48db9c8927f3cf40f828654954964"
 
 [[files]]
+file = "kubejs/server_scripts/amici_sable_foglie.js"
+hash = "cf920a7c4872a48f3113871bf74cc5445dab975efb614aacfc035b80ffa59280"
+
+[[files]]
 file = "kubejs/server_scripts/amici_tp_mappa.js"
 hash = "dbb2036bcb8d1967fa7f0f9a68de391edaf0b83d6d76014897ccb87fd47f3eb3"
 
